@@ -1,0 +1,19 @@
+
+---
+- name: Atualizacao do sistema Ubuntu
+  hosts: all
+  become: true
+  become_method: sudo
+  become_user: root
+  gather_facts: false
+
+  tasks:
+
+    - name: Atualizar lista de repositorios
+      ansible.builtin.apt:
+        update_cache: true
+
+    - name: Atualizar pacotes instalados
+      ansible.builtin.apt:
+        upgrade: dist
+

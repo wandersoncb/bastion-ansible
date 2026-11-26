@@ -1,0 +1,32 @@
+---
+- name: Instalacao de pacotes basicos
+  hosts: all
+  become: true
+  become_method: sudo
+  become_user: root
+  gather_facts: false
+
+  tasks:
+   - name: Garantir instalacao do Python3
+     ansible.builtin.raw: |
+       if ! command -v python3 >/dev/null 2>&1; then
+         apt-get update
+         apt-get install -y python3
+       fi
+     changed_when: false
+
+   - name: Instalar Node.js, npm e Docker
+     ansible.builtin.apt:
+       name:
+         - python3
+         - nodejs
+         - npm
+         - docker.io
+       state: present
+       update_cache: true
+
+   - name: Habilitar e iniciar Docker
+     ansible.builtin.systemd:
+       name: docker
+       enabled: true
+       state: started

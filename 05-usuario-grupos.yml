@@ -1,0 +1,24 @@
+---
+- name: Criar usuario e adicionar aos grupos sudo e docker
+  hosts: all
+  become: true
+  become_method: sudo
+  become_user: root
+  gather_facts: false
+
+  vars_files:
+    - "{{ playbook_dir }}/../group_vars/vault.yml"
+
+  tasks:
+    - name: Criar usuario e configurar senha e grupos
+      ansible.builtin.user:
+        name: user
+        password: "{{ senha_padrao | password_hash('sha512') }}"
+        groups:
+          - sudo
+          - docker
+        append: true
+        create_home: true
+        shell: /bin/bash
+        update_password: always
+        state: present

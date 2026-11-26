@@ -1,0 +1,26 @@
+
+---
+- name: Instalacao de pacotes basicos
+  hosts: all
+  become: true
+  become_method: sudo
+  become_user: root
+  gather_facts: false
+
+  tasks:
+    - name: Instalar pacotes basicos
+      ansible.builtin.apt:
+        name:
+          - vim
+          - net-tools
+          - iputils-ping
+          - htop
+          - curl
+          - wget
+          - tree
+          - unzip
+          - zip
+        state: present
+        update_cache: true
+
+# ansible all -m ansible.builtin.command -a "dpkg-query -W -f='\${Package} \${Status}\n' vim net-tools iputils-ping htop curl wget tree unzip zip" --limit [IP_DO_COMPUTADOR]

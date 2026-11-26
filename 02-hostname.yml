@@ -1,0 +1,16 @@
+
+---
+- name: Configuracao de hostname das maquinas
+  hosts: all
+  become: true
+  become_method: sudo
+  become_user: root
+  gather_facts: false
+
+  tasks:
+
+    - name: Definir hostname
+      ansible.builtin.hostname:
+        name: srv-hypervisor
+        use: systemd
+
